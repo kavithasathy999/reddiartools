@@ -1,0 +1,349 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+.brands-container {
+  padding: 30px;
+  font-family: 'Poppins', sans-serif;
+  background: #f8fbff;
+  min-height: 100vh;
+}
+
+.brands-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.brands-title-row h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0060aa;
+  margin: 0;
+}
+
+.brands-add-btn {
+  background-color: #2563eb;
+  color: #fff;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 96, 170, 0.2);
+}
+
+.brands-add-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.brands-header {
+  margin-bottom: 30px;
+}
+
+.brands-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0060aa;
+  margin-bottom: 4px;
+}
+
+.brands-subtitle {
+  font-size: 14px;
+  color: #e31e25;
+  margin: 0;
+}
+
+.brand-upload-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 40px;
+  border: 1px solid #dbe4ee;
+  box-shadow: 0 10px 25px rgba(0, 96, 170, 0.05);
+  max-width: 650px;
+  width: 100%;
+}
+
+.brand-form-group {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column; 
+  align-items: flex-start;
+}
+
+.brand-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0060aa;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.brand-input {
+  display: block;
+  width: 100% !important;
+  height: 50px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  padding: 0 16px;
+  font-size: 14px;
+  color: #1e293b;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.2s ease;
+  background-color: #fff;
+}
+
+.brand-input:focus {
+  outline: none;
+  border-color: #0060aa;
+  box-shadow: 0 0 0 3px rgba(0, 96, 170, 0.1);
+}
+
+.file-input {
+  padding: 10px !important;
+  cursor: pointer;
+}
+
+.upload-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #e31e25;
+}
+
+.upload-error {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e31e25;
+  margin-bottom: 15px;
+}
+
+.preview-section {
+  margin-bottom: 25px;
+}
+
+.preview-wrapper {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  border: 2px dashed #cbd5e1;
+  padding: 8px;
+  background: #f8fafc;
+}
+
+.brand-preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; 
+  border-radius: 8px;
+}
+
+.button-wrapper {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.save-brand-btn {
+  display: inline-block;
+  background: #0060aa;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 36px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 96, 170, 0.2);
+}
+
+.save-brand-btn:hover {
+  background: #004d89;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(0, 96, 170, 0.3);
+}
+
+.brands-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.brand-upload-section {
+  background: #f8fafc;
+  padding: 40px;
+  border-radius: 18px;
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.brand-close-modal-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: transparent;
+  border: none;
+  font-size: 32px;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+  transition: color 0.2s;
+  z-index: 10;
+}
+
+.brand-close-modal-btn:hover {
+  color: #e31e25;
+}
+
+.brand-upload-section .brand-upload-card {
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 100%;
+}
+
+.brands-display-section {
+  margin-bottom: 4rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px dashed #cbd5e1;
+}
+
+.brands-display-section h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0060aa;
+  margin-bottom: 2rem;
+}
+
+.brands-table-container {
+  width: 75%;
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #eef2f6;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.brands-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.brands-table th,
+.brands-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #eef2f6;
+  vertical-align: middle;
+}
+
+.brands-table th {
+  background-color: #f8fafc;
+  font-weight: 600;
+  color: #475569;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.brands-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.brands-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.brands-table-img-holder {
+  width: 100px;
+  height: 60px;
+  background-color: #f1f5f9;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+}
+
+.brands-table-img-holder img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.no-image-text {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.brands-table td {
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.brands-actions-cell {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.brand-action-edit,
+.brand-action-delete {
+  min-width: 72px;
+  height: 36px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.brand-action-edit {
+  background-color: #3b82f6;
+  color: white;
+  padding: 0 14px;
+}
+
+.brand-action-edit:hover {
+  background-color: #2563eb;
+}
+
+.brand-action-delete {
+  background: #e31e25;
+  color: #ffffff;
+  padding: 0 14px;
+}
+
+.brand-action-delete:hover {
+  background: #b91c1c;
+}
+
+@media (max-width: 768px) {
+  .brand-upload-card {
+    padding: 25px;
+  }
+
+  .brands-actions-cell {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

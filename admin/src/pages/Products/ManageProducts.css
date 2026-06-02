@@ -1,0 +1,544 @@
+.cnc-page-container {
+  padding: 24px;
+  font-family: "Poppins", sans-serif;
+}
+
+.cnc-main-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 30px;
+  border: 1px solid #dbe4ee;
+  box-shadow: 0 4px 16px rgba(0, 96, 170, 0.08);
+}
+
+.cnc-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.cnc-add-product-btn {
+  background-color: #2563eb;
+  color: #fff;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 96, 170, 0.2);
+}
+
+.cnc-add-product-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.cnc-page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0060aa;
+  margin-bottom: 0 !important;
+}
+
+.cnc-page-subtitle {
+  font-size: 14px;
+  color: #e31e25;
+  margin-bottom: 24px;
+}
+
+.cnc-form-group {
+  margin-bottom: 20px;
+}
+
+.cnc-form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #0060aa;
+  font-weight: 600;
+}
+
+.cnc-select-field,
+.cnc-file-input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  padding: 12px 14px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.cnc-upload-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #e31e25;
+}
+
+.cnc-upload-btn {
+  background: #0060aa;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.cnc-upload-btn:hover {
+  background: #004d89;
+}
+
+.cnc-gallery-section {
+  margin-top: 45px;
+}
+
+.cnc-gallery-wrapper {
+  display: flex;
+  flex-wrap: wrap; 
+  gap: 20px;
+  justify-content: flex-start;
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.cnc-product-item {
+  width: 160px; 
+}
+
+.cnc-product-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 10px;
+  transition: 0.3s ease;
+}
+
+.cnc-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.cnc-image-frame {
+  width: 100%;
+  height: 160px; 
+  background: #ffffff;
+  border: 2px dashed #0060aa; 
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cnc-product-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.cnc-card-body {
+  padding-top: 10px;
+  text-align: center;
+}
+
+.cnc-product-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.cnc-delete-btn {
+  width: 100%;
+  background: #e31e25;
+  color: #ffffff;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.cnc-delete-btn:hover {
+  background: #b91c1c;
+}
+
+.cnc-add-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.cnc-add-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: none;
+  background: #0060aa;
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+}
+
+.cnc-add-btn:hover {
+  background: #004d89;
+  transform: scale(1.05);
+}
+
+.cnc-inline-add-box {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.cnc-inline-input {
+  flex: 1;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.cnc-inline-input:focus {
+  border-color: #0060aa;
+  box-shadow: 0 0 0 2px rgba(0, 96, 170, 0.1);
+}
+
+.cnc-inline-btn {
+  background: #0060aa;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  white-space: nowrap;
+}
+
+.cnc-inline-btn:hover {
+  background: #004d89;
+}
+
+.custom-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.custom-dropdown-selected {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dropdown-arrow {
+  transition: transform 0.25s ease;
+  margin-left: auto;
+  color: #444;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+.custom-dropdown-menu {
+  position: absolute;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  margin-top: 5px;
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.custom-dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.custom-dropdown-item:hover {
+  background: #f8fafc;
+}
+
+.mini-delete-btn {
+  background: #e31e25;
+  color: white;
+  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.custom-dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; 
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.dropdown-text {
+  flex: 1; 
+  user-select: none;
+}
+
+.custom-dropdown-item.empty-msg {
+  color: #64748b;
+  font-size: 13px;
+  font-style: italic;
+  cursor: default;
+}
+
+.cnc-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.cnc-form-wrapper {
+  background: #f8fafc;
+  padding: 40px;
+  border-radius: 18px;
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.cnc-submit-btn {
+  display: block;
+  background: #0060aa;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin: 18px auto 0;
+}
+
+.cnc-submit-btn:hover {
+  background: #004d89;
+}
+
+.cnc-close-modal-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: transparent;
+  border: none;
+  font-size: 32px;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+  transition: color 0.2s;
+  z-index: 10;
+}
+
+.cnc-close-modal-btn:hover {
+  color: #e31e25;
+}
+
+.cnc-upload-hint {
+  color: #e31e25;
+}
+
+.cnc-form-wrapper .cnc-main-card {
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .cnc-main-card { padding: 20px; }
+  .cnc-page-title { font-size: 22px; }
+  .cnc-gallery-wrapper { justify-content: center; } /* Center items on mobile */
+}
+
+.cnc-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 80px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cnc-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cnc-char-count {
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 12px;
+  text-align: right;
+}
+
+.cnc-radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cnc-radio-option input {
+  accent-color: #0060aa;
+}
+
+.cnc-radio-option:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: #f8fafc;
+}
+
+.cnc-radio-option:has(input:checked) {
+  border-color: #0060aa;
+  color: #0060aa;
+  background: #eff6ff;
+}
+
+.cnc-products-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; text-align: left; }
+.cnc-products-table th { background-color: #f1f5f9; padding: 12px 15px; color: #334155; font-weight: 600; border-bottom: 2px solid #e2e8f0; }
+.cnc-products-table td { padding: 12px 15px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+.cnc-table-img { width: 60px; height: 60px; object-fit: contain; background: white; border: 1px solid #e2e8f0; border-radius: 4px; padding: 2px; }
+.cnc-summary-td { max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cnc-action-buttons { display: flex; gap: 8px; }
+.cnc-edit-btn { background-color: #3b82f6; color: white; border: none; border-radius: 4px; padding: 6px 12px; cursor: pointer; font-size: 13px; font-weight: 500; transition: background-color 0.2s; }
+.cnc-edit-btn:hover { background-color: #2563eb; }
+.cnc-delete-btn { padding: 6px 1px !important; font-size: 13px; }
+
+.cnc-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-family: "Poppins", sans-serif;
+}
+
+.cnc-pagination-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.cnc-pagination-btn:hover:not(:disabled) {
+  background: #0060aa;
+  border-color: #0060aa;
+  color: #ffffff;
+}
+
+.cnc-pagination-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cnc-pagination-info {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cnc-image-preview-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cnc-image-preview-box {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 3;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.cnc-image-preview-box img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.form-row-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 760px) {
+  .form-row-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .cnc-pagination {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}

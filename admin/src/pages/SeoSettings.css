@@ -1,0 +1,85 @@
+.seo-admin-wrapper {
+  padding: 24px;
+}
+
+.seo-title-row {
+  margin-bottom: 20px;
+}
+
+.seo-admin-title {
+  margin: 0;
+  font-size: 28px;
+  color: #0060aa;
+}
+
+.seo-admin-subtitle {
+  margin: 6px 0 0;
+  color: #e31e25;
+}
+
+.seo-panel {
+  background: #fff;
+  border: 1px solid #e6e8ef;
+  border-radius: 8px;
+  padding: 22px;
+  box-shadow: 0 10px 26px rgba(16, 24, 40, 0.06);
+}
+
+.seo-picker {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.seo-picker label,
+.seo-form label {
+  color: #25314d;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.seo-picker select,
+.seo-form input,
+.seo-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d8deea;
+  border-radius: 6px;
+  padding: 12px 13px;
+  font: inherit;
+  color: #182230;
+  background: #fff;
+}
+
+.seo-form {
+  display: grid;
+  gap: 16px;
+}
+
+.seo-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.seo-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.seo-save-btn {
+  justify-self: start;
+  border: 0;
+  border-radius: 6px;
+  background: #1d4ed8;
+  color: #fff;
+  padding: 12px 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .seo-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

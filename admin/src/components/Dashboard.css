@@ -1,0 +1,90 @@
+.dashboard-wrapper {
+  padding: 30px;
+  background-color: #f8fafc;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+}
+
+.dashboard-header {
+  margin-bottom: 40px;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+  color: #0060aa;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.dashboard-header p {
+  color: #64748b;
+  margin: 0;
+  font-size: 15px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.dashboard-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 4px 12px rgba(0, 96, 170, 0.06);
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 96, 170, 0.12);
+  border-color: #0060aa;
+}
+
+.card-icon {
+  font-size: 42px;
+  background: #f1f5f9;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  transition: background 0.3s;
+}
+
+.dashboard-card:hover .card-icon {
+  background: #e0f2fe;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-content h3 {
+  margin: 0 0 5px 0;
+  font-size: 16px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.card-count {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #0060aa;
+  line-height: 1;
+}
+
+.card-label {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 4px;
+}

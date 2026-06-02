@@ -1,0 +1,465 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.footer-banner {
+  position: relative;
+  overflow: hidden;
+  background: #3b1c48;
+  padding: 72px 32px 36px;
+}
+
+.footer {
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.25fr) minmax(140px, 0.65fr) minmax(180px, 0.75fr) minmax(250px, 1fr);
+  align-items: start;
+  gap: 48px;
+  padding: 0 0 46px;
+  text-align: left;
+}
+
+.about-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  width: fit-content;
+}
+
+.brand-icon {
+  font-size: 1.6rem;
+  color: #ffffff;
+}
+
+.brand-name h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.brand-name h3 span {
+  color: #f4f7fa;
+  opacity: 0.9;
+}
+
+.about-col p {
+  color: #e2e8f0;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  margin-bottom: 24px;
+  max-width: 460px;
+}
+
+.footer-col h4 {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icons a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.social-icons a:hover {
+  background: #ffffff;
+  color: #0060aa;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-col ul li a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #ffffff;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.address-text {
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.address-text strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.contact-item strong {
+  display: block;
+  color: #ffffff;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.contact-item p,
+.contact-item a {
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+  color: #ffffff;
+}
+
+.whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px; 
+}
+
+.whatsapp-link i {
+  color: #25d366; 
+  font-size: 1.1rem;
+}
+
+.phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px; 
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.phone-link i {
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.phone-link:hover {
+  color: #ffffff;
+}
+
+.footer-copyright {
+  text-align: center;
+  padding: 22px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 0;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.footer-copyright p {
+  color: #ffffff;
+}
+
+.footer-copyright span {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.footer-dev-link {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-dev-link:hover {
+  text-decoration: underline;
+}
+
+.brand-logo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
+
+.footer-banner .pp-hero__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.footer-banner .pp-hero__circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(227, 30, 37, 0.15); 
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
+.footer-banner .pp-hero__circle--1 { width: 300px; height: 300px; top: -80px; left: -60px; animation-delay: 0s; }
+.footer-banner .pp-hero__circle--2 { width: 200px; height: 200px; top: -20px; right: 80px; animation-delay: 1.5s; background: rgba(227,30,37,0.10); }
+.footer-banner .pp-hero__circle--3 { width: 160px; height: 160px; bottom: -40px; left: 30%; animation-delay: 3s; background: rgba(227,30,37,0.08); }
+.footer-banner .pp-hero__circle--4 { width: 100px; height: 100px; bottom: 10px; right: 15%; animation-delay: 4.5s; background: rgba(227,30,37,0.12); }
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-18px) scale(1.05); }
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 40px 20px 80px;
+}
+
+.pp-hero__eyebrow {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #ffffff !important;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.2s;
+}
+
+.about-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.35s;
+}
+
+.pp-hero__breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.5s;
+}
+
+.pp-hero__bc-link { color: #aaa; text-decoration: none; transition: 0.2s; }
+.pp-hero__bc-link:hover { color: #e31e25; }
+.pp-hero__bc-sep { color: #555; }
+.pp-hero__bc-current { color: #fff; font-weight: 600; }
+
+.footer-banner .pp-hero__wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  line-height: 0;
+  z-index: 1;
+}
+
+.footer-banner .pp-hero__wave svg {
+  width: 100%;
+  height: 60px;
+  display: block;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pp-hero__breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.5s;
+}
+
+.pp-hero__bc-link {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.pp-hero__bc-link:hover { color: #e61c1c; }
+
+.pp-hero__bc-sep { color: #555; font-size: 0.75rem; }
+
+.pp-hero__bc-current { color: #fff; font-weight: 600; }
+
+
+@media (max-width: 1024px) {
+  .footer-banner {
+    padding: 58px 32px 36px;
+  }
+
+  .footer-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 42px 48px;
+    padding-bottom: 40px;
+  }
+
+  .about-col p {
+    max-width: 520px;
+  }
+
+  .footer-copyright {
+    padding-top: 20px;
+  }
+
+  .brand-name {
+    align-items: center;
+  }
+
+  .brand-logo {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@media (max-width: 992px) {
+  .brand-name h3 {
+    font-size: 1.25rem;
+  }
+
+  .footer-col h4 {
+    margin-bottom: 18px;
+  }
+
+  .footer-col ul {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 576px) {
+  .brand-logo {
+    width: 84px;
+    height: 84px;
+  }
+
+  .brand-name h3 {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-banner {
+    padding: 44px 20px 32px;
+  }
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-bottom: 34px;
+    text-align: center; 
+  }
+
+  .about-col,
+  .footer-col,
+  .contact-info {
+    align-items: center;
+  }
+
+  .footer-col ul {
+    align-items: center;
+  }
+
+  .address-text,
+  .contact-item {
+    text-align: center;
+  }
+
+  .brand-name {
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .social-icons {
+    justify-content: center; 
+    margin-bottom: 8px;
+  }
+
+  .about-col p {
+    max-width: none;
+    font-size: 0.86rem;
+    line-height: 1.75;
+  }
+
+  .footer-copyright {
+    padding-top: 18px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer-banner {
+    padding: 38px 16px 28px;
+  }
+
+  .footer-columns {
+    gap: 28px;
+  }
+
+  .brand-logo {
+    width: 78px;
+    height: 78px;
+  }
+
+  .brand-name h3 {
+    font-size: 1.05rem;
+  }
+
+  .social-icons a {
+    width: 38px;
+    height: 38px;
+  }
+}

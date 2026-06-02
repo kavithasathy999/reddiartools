@@ -1,0 +1,62 @@
+.delete-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.delete-confirm-modal {
+  width: min(100%, 380px);
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  text-align: center;
+}
+
+.delete-confirm-text {
+  margin: 0 0 24px;
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.delete-confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.delete-confirm-cancel,
+.delete-confirm-delete {
+  min-width: 100px;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.delete-confirm-cancel {
+  background: #64748b;
+}
+
+.delete-confirm-delete {
+  background: #e31e25;
+}
+
+.delete-confirm-cancel:hover {
+  background: #475569;
+}
+
+.delete-confirm-delete:hover {
+  background: #b91c1c;
+}

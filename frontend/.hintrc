@@ -1,0 +1,21 @@
+{
+  "extends": [
+    "development"
+  ],
+  "hints": {
+    "compat-api/css": [
+      "default",
+      {
+        "ignore": [
+          "-webkit-overflow-scrolling",
+          "scrollbar-width",
+          "scrollbar-width: none",
+          "min-width: fit-content",
+          "user-select",
+          "backdrop-filter",
+          "min-height: auto"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,211 @@
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f7fb;
+  color: #1e293b;
+}
+
+/* Global Theme Variables */
+:root {
+  --primary-blue: #0060aa;
+  --primary-red: #e31e25;
+
+  --blue-light: #e6f3fc;
+  --red-light: #fdecec;
+
+  --text-dark: #1e293b;
+  --text-light: #64748b;
+
+  --border-color: #dbe4ee;
+  --white: #ffffff;
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Layout */
+.admin-layout-wrapper {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* Restricts extra page layout breaking */
+  background-color: #f8fafc;
+}
+
+/* Right Content Structure */
+.main-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; 
+  min-width: 0;      /* Crucial: Stops internal tables/contents from breaking flex box bounds */
+  height: 100vh;
+}
+
+/* Dynamic Panel Container where components load */
+.dashboard-container {
+  flex: 1;
+  overflow-y: auto;  /* Right side content extend aana, elements independent ah scroll aagum */
+  overflow-x: hidden;
+  padding: 24px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-blue);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Common Button Styles */
+.btn-primary-theme {
+  background: var(--primary-blue);
+  border: none;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.btn-primary-theme:hover {
+  background: #004d89;
+}
+
+.btn-danger-theme {
+  background: var(--primary-red);
+  border: none;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.btn-danger-theme:hover {
+  background: #c9181f;
+}
+
+/* Global Edit/Delete Button Standardization */
+button.edit-btn,
+button.cnc-edit-btn,
+button.btn-action-edit,
+button.action-btn.edit,
+button.btn.btn-primary,
+.admin-layout-wrapper button.edit-btn,
+.admin-layout-wrapper button.cnc-edit-btn,
+.admin-layout-wrapper button.btn-action-edit,
+.admin-layout-wrapper button.action-btn.edit,
+.admin-layout-wrapper button.btn.btn-primary {
+  width: 84px !important;
+  min-width: 84px !important;
+  height: 38px !important;
+  margin: 4px !important;
+  padding: 8px 12px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  transition: background-color 0.2s ease, transform 0.2s ease !important;
+}
+
+button.delete-btn,
+button.cnc-delete-btn,
+button.mini-delete-btn,
+button.btn-action-delete,
+button.action-btn.delete,
+button.btn.btn-danger,
+button.delete-confirm-delete,
+.admin-layout-wrapper button.delete-btn,
+.admin-layout-wrapper button.cnc-delete-btn,
+.admin-layout-wrapper button.mini-delete-btn,
+.admin-layout-wrapper button.btn-action-delete,
+.admin-layout-wrapper button.action-btn.delete,
+.admin-layout-wrapper button.btn.btn-danger,
+.admin-layout-wrapper button.delete-confirm-delete {
+  width: 84px !important;
+  min-width: 84px !important;
+  height: 38px !important;
+  margin: 4px !important;
+  padding: 8px 12px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  background-color: #e31e25 !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  transition: background-color 0.2s ease, transform 0.2s ease !important;
+}
+
+button.edit-btn:hover,
+button.cnc-edit-btn:hover,
+button.btn-action-edit:hover,
+button.action-btn.edit:hover,
+button.btn.btn-primary:hover,
+.admin-layout-wrapper button.edit-btn:hover,
+.admin-layout-wrapper button.cnc-edit-btn:hover,
+.admin-layout-wrapper button.btn-action-edit:hover,
+.admin-layout-wrapper button.action-btn.edit:hover,
+.admin-layout-wrapper button.btn.btn-primary:hover {
+  background-color: #1d4ed8 !important;
+}
+
+button.delete-btn:hover,
+button.cnc-delete-btn:hover,
+button.mini-delete-btn:hover,
+button.btn-action-delete:hover,
+button.action-btn.delete:hover,
+button.btn.btn-danger:hover,
+button.delete-confirm-delete:hover,
+.admin-layout-wrapper button.delete-btn:hover,
+.admin-layout-wrapper button.cnc-delete-btn:hover,
+.admin-layout-wrapper button.mini-delete-btn:hover,
+.admin-layout-wrapper button.btn-action-delete:hover,
+.admin-layout-wrapper button.action-btn.delete:hover,
+.admin-layout-wrapper button.btn.btn-danger:hover,
+.admin-layout-wrapper button.delete-confirm-delete:hover {
+  background-color: #b91c1c !important;
+}
+
+/* Card Styling */
+.theme-card {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 10px rgba(0, 96, 170, 0.06);
+}
+
+/* Text Helpers */
+.theme-blue {
+  color: var(--primary-blue);
+}
+
+.theme-red {
+  color: var(--primary-red);
+}

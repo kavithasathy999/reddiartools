@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+.ha-outer {
+  position: relative;
+  background: #fdfdfd;
+  color: #111;
+  padding: 90px 48px;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+.ha-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #bbb 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ha-slash {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 260px;
+  height: 260px;
+  border: 36px solid rgba(230, 28, 28, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ha-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1260px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.ha-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e61c1c;
+  margin-bottom: 20px;
+}
+
+.ha-eyebrow__line {
+  display: inline-block;
+  width: 28px;
+  height: 2.5px;
+  background: #e61c1c;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.ha-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  color: #0060aa;
+  margin: 0 0 22px;
+}
+
+.ha-title--accent {
+  color: #e61c1c;
+  display: block;
+}
+
+.ha-desc {
+  font-size: 14.5px;
+  line-height: 1.78;
+  color: #555;
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.ha-desc strong { color: #111; font-weight: 700; }
+
+
+.ha-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ha-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ha-stat__value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #e61c1c;
+  line-height: 1;
+}
+
+.ha-stat__label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ha-badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.ha-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #444;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 5px 12px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+.ha-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #e61c1c;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 13px 28px;
+  border-radius: 50px;
+  letter-spacing: 0.02em;
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 6px 20px rgba(230, 28, 28, 0.3);
+}
+
+.ha-cta:hover {
+  background: #0060aa;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.ha-stack-area {
+  position: relative;
+  height: 440px;
+  width: 100%;
+}
+
+.ha-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 380px;
+  height: 420px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e0dedd;
+  overflow: hidden;
+  box-shadow:
+    0 4px 12px rgba(0,0,0,0.06),
+    0 16px 40px rgba(0,0,0,0.07);
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity  0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+.ha-card__topbar {
+  height: 4px;
+  background: linear-gradient(90deg, #e61c1c 0%, #ff5555 100%);
+  flex-shrink: 0;
+}
+
+.ha-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid #f0eeec;
+  flex-shrink: 0;
+}
+
+.ha-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: rgba(230, 28, 28, 0.08);
+  border-radius: 10px;
+  color: #e61c1c;
+  flex-shrink: 0;
+}
+
+.ha-card__label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e61c1c;
+}
+
+.ha-card__img-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #f0eeec;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+.ha-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.ha-card:hover .ha-card__img {
+  transform: scale(1.05);
+}
+
+.ha-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px 18px;
+  border-top: 1px solid #f0eeec;
+  background: #faf9f8;
+  flex-shrink: 0;
+}
+
+.ha-card__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ha-card__stat-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #e61c1c;
+  line-height: 1;
+}
+
+.ha-card__stat-label {
+  font-size: 10.5px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+.ha-card__tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #555;
+  background: #f0eeec;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+.ha-dots {
+  position: absolute;
+  bottom: -36px;
+  left: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.ha-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid #bbb;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, border-color 0.2s, width 0.25s;
+}
+
+.ha-dot:hover {
+  border-color: #e61c1c;
+  background: rgba(230,28,28,0.2);
+}
+
+@media (max-width: 1024px) {
+  .ha-container { gap: 48px; }
+  .ha-card { width: 320px; height: 400px; }
+  .ha-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .ha-outer { padding: 60px 24px 80px; }
+  .ha-container {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+  .ha-stack-area {
+    height: 420px;
+    display: flex;
+    justify-content: center;
+  }
+  .ha-card {
+    width: 320px;
+    left: 50%;
+    margin-left: -160px;
+  }
+  .ha-dots { left: 50%; transform: translateX(-50%); }
+}

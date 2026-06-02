@@ -1,0 +1,55 @@
+{
+  "categories": [
+    {
+      "value": "cnc-tools-inserts-cutters",
+      "label": "CNC TOOLS (Inserts & Cutters)"
+    },
+    {
+      "value": "cnc-tools-adaptors-holders",
+      "label": "CNC TOOLS (Adaptors & Holders)"
+    },
+    {
+      "value": "hss-tools",
+      "label": "HSS TOOLS"
+    },
+    {
+      "value": "measuring-instruments",
+      "label": "MEASURING INSTRUMENTS"
+    },
+    {
+      "value": "workholding",
+      "label": "WORKHOLDING"
+    }
+  ],
+  "subcategoriesMap": {
+    "cnc-inserts": [],
+    "cnc-tools-inserts-cutters": [
+      "Turning Inserts",
+      "Milling Inserts",
+      "Drilling Inserts",
+      "Boring Inserts",
+      "Grooving Inserts",
+      "CBN & PCD Inserts",
+      "Carbide End Mills",
+      "Carbide Drills",
+      "Carbide Reamer",
+      "Carbide Brazing Tips",
+      "Carbide Flats",
+      "Rods",
+      "Plug Cutters",
+      "Indexable Tool Holders",
+      "U-Drills",
+      "Indexable Boring Bars",
+      "Indexable End Mill & T-Slot",
+      "Holder Spares",
+      "Special Tools",
+      "Face Mill Cutters",
+      "Hi-Feed Milling Cutters",
+      "Shoulder Mill Cutters"
+    ],
+    "cnc-tools-adaptors-holders": [],
+    "hss-tools": [],
+    "measuring-instruments": [],
+    "workholding": []
+  }
+}

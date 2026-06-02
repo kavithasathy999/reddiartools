@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/jpeg" href="/Reddiar Tools - LOGO.jpeg" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin ReddiarTools</title>
+    <style>
+      #admin-loader {
+        position: fixed;
+        inset: 0;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 999999;
+      }
+
+      #admin-loader img {
+        width: 160px;
+        height: auto;
+        object-fit: contain;
+        animation: logoPulse 1.2s ease-in-out infinite alternate;
+      }
+
+      @keyframes logoPulse {
+        from {
+          transform: scale(1);
+          opacity: 0.85;
+        }
+
+        to {
+          transform: scale(1.08);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="admin-loader">
+      <img
+        src="/Reddiar Tools - LOGO.jpeg"
+        alt="Reddiar Tools Logo"
+      />
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      window.addEventListener("load", () => {
+        const loader = document.getElementById("admin-loader");
+        setTimeout(() => {
+          loader.style.transition = "opacity 0.4s ease";
+          loader.style.opacity = "0";
+
+          setTimeout(() => {
+            loader.style.display = "none";
+          }, 400);
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/Reddiar Tools - LOGO.jpeg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reddiar Tools</title>
+    <link rel="stylesheet" href="/assets/css/plugins/swiper-bundle.min.css">
+    <link rel="stylesheet" href="/assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+      #page-loader {
+        position: fixed;
+        inset: 0;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+      }
+
+      #page-loader img {
+        width: 140px;
+        height: auto;
+        animation: zoomIn 1s ease-in-out infinite alternate;
+      }
+
+      @keyframes zoomIn {
+        from {
+          transform: scale(1);
+          opacity: 0.8;
+        }
+        to {
+          transform: scale(1.08);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="page-loader">
+      <img src="/Reddiar Tools - LOGO.jpeg" alt="Reddiar Tools Logo">
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      window.addEventListener("load", () => {
+        const loader = document.getElementById("page-loader");
+
+        setTimeout(() => {
+          loader.style.display = "none";
+        }, 1200);
+      });
+    </script>
+  </body>
+</html>
