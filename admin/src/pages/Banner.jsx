@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { ToastContainer, toast } from "react-toastify";
+import { Search } from "lucide-react";
 import DeleteConfirmModal from "../components/DeleteConfirmModal";
 import "./Banner.css";
 
@@ -62,6 +63,18 @@ export default function BannerAdmin() {
   const [errors, setErrors] = useState({});
   const [pendingDelete, setPendingDelete] = useState(null);
   const [draftSlides, setDraftSlides] = useState(slides);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredSlides = useMemo(() => {
+    if (!searchQuery) return slides;
+    const lower = searchQuery.toLowerCase();
+    return slides.filter((slide) =>
+      (slide.badge || "").toLowerCase().includes(lower) ||
+      (slide.heading || "").toLowerCase().includes(lower) ||
+      (slide.headingAccent || "").toLowerCase().includes(lower) ||
+      (slide.desc || "").toLowerCase().includes(lower)
+    );
+  }, [slides, searchQuery]);
 
   useEffect(() => {
     const fetchCurrentBannerData = async () => {
@@ -309,6 +322,17 @@ export default function BannerAdmin() {
         </button>
       </div>
 
+      <div className="admin-search-container">
+        <Search className="admin-search-icon" />
+        <input
+          type="text"
+          className="admin-search-input"
+          placeholder="Search banner..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+      </div>
+
       <div className="admin-banner--display-section">
         <h3>Current Active Live Banners Workspace</h3>
         <div className="admin-banner--table-container">
@@ -324,49 +348,53 @@ export default function BannerAdmin() {
               </tr>
             </thead>
             <tbody>
-              {slides.map((item, index) => (
-                <tr key={item.id || index}>
-                  <td><strong>{index + 1}.</strong></td>
-                  <td>
-                    <div className="admin-banner--table-img-holder">
-                      {item.image ? (
-                        <img
-                          src={getImageUrl(item.image || item.image_path)}
-                          alt={item.badge || item.title}
-                          onError={(e) => {
-                            e.target.src = "https://placehold.co/600x400?text=No+Image";
-                          }}
-                        />
-                      ) : (
-                        <span className="no-image-text">No Image</span>
-                      )}
-                    </div>
-                  </td>
-                  <td>{item.badge || "Untitled Slide Asset"}</td>
-                  <td>
-                    <strong>{item.heading}</strong> <span className="accent-color">{item.headingAccent}</span>
-                  </td>
-                  <td className="desc-cell">
-                    <p className="display-desc">{item.desc || "No description loaded."}</p>
-                  </td>
-                  <td>
-                    <div className="admin-banner--actions-cell">
-                      <button type="button" className="action-btn edit" onClick={() => handleEditTrigger(index)}>
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        className="action-btn delete"
-                        onClick={() =>
-                          setPendingDelete(() => () => handleRemoveSlide(index))
-                        }
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+              {filteredSlides.map((item) => {
+                const originalIndex = slides.findIndex((s) => s.id === item.id);
+                const displayIndex = originalIndex !== -1 ? originalIndex : 0;
+                return (
+                  <tr key={item.id}>
+                    <td><strong>{displayIndex + 1}.</strong></td>
+                    <td>
+                      <div className="admin-banner--table-img-holder">
+                        {item.image ? (
+                          <img
+                            src={getImageUrl(item.image || item.image_path)}
+                            alt={item.badge || item.title}
+                            onError={(e) => {
+                              e.target.src = "https://placehold.co/600x400?text=No+Image";
+                            }}
+                          />
+                        ) : (
+                          <span className="no-image-text">No Image</span>
+                        )}
+                      </div>
+                    </td>
+                    <td>{item.badge || "Untitled Slide Asset"}</td>
+                    <td>
+                      <strong>{item.heading}</strong> <span className="accent-color">{item.headingAccent}</span>
+                    </td>
+                    <td className="desc-cell">
+                      <p className="display-desc">{item.desc || "No description loaded."}</p>
+                    </td>
+                    <td>
+                      <div className="admin-banner--actions-cell">
+                        <button type="button" className="action-btn edit" onClick={() => handleEditTrigger(displayIndex)}>
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          className="action-btn delete"
+                          onClick={() =>
+                            setPendingDelete(() => () => handleRemoveSlide(displayIndex))
+                          }
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

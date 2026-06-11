@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { ToastContainer, toast } from "react-toastify";
+import { Search } from "lucide-react";
 import "react-toastify/dist/ReactToastify.css";
 import DeleteConfirmModal from "../components/DeleteConfirmModal";
 import "./Blogs.css";
@@ -63,6 +64,17 @@ const Blogs = () => {
   const [imageFile, setImageFile] = useState(null);
 
   const [form, setForm] = useState(emptyForm);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredBlogs = useMemo(() => {
+    if (!searchQuery) return blogs;
+    const lower = searchQuery.toLowerCase();
+    return blogs.filter((blog) =>
+      (blog.title || "").toLowerCase().includes(lower) ||
+      (blog.author || "").toLowerCase().includes(lower) ||
+      (blog.description || "").toLowerCase().includes(lower)
+    );
+  }, [blogs, searchQuery]);
 
   useEffect(() => {
     fetchBlogs();
@@ -246,6 +258,17 @@ const Blogs = () => {
         </button>
       </div>
 
+      <div className="admin-search-container">
+        <Search className="admin-search-icon" />
+        <input
+          type="text"
+          className="admin-search-input"
+          placeholder="Search blogs..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+      </div>
+
       <div className="blog-display-section">
         <h2 className="section-divider-title">Published Articles ({blogs.length})</h2>
         <div className="blog-table-container">
@@ -262,41 +285,53 @@ const Blogs = () => {
               </tr>
             </thead>
             <tbody>
-              {blogs.map((b, index) => (
-                <tr key={b.id}>
-                  <td><strong>{index + 1}.</strong></td>
-                  <td>
-                    <div className="blog-table-img-holder">
-                      <img
-                        src={getImageUrl(b.image || b.image_path)}
-                        alt={b.title}
-                        onError={(e) => {
-                          e.target.src = "https://placehold.co/600x400?text=No+Image";
-                        }}
-                      />
-                    </div>
-                  </td>
-                  <td><strong>{b.title}</strong></td>
-                  <td>{b.author || "Admin"}</td>
-                  <td>{b.day} {b.month} {b.year || currentYear}</td>
-                  <td>
-                    <p className="blog-desc-cell" title={b.description}>{b.description}</p>
-                  </td>
-                  <td>
-                    <div className="blog-actions-cell">
-                      <button onClick={() => handleEdit(b)} className="btn-action-edit">Edit</button>
-                      <button
-                        onClick={() =>
-                          setPendingDelete(() => () => handleDelete(b.id))
-                        }
-                        className="btn-action-delete"
-                      >
-                        Delete
-                      </button>
-                    </div>
+              {filteredBlogs.length > 0 ? (
+                filteredBlogs.map((b) => {
+                  const originalIndex = blogs.findIndex((item) => item.id === b.id);
+                  const displayIndex = originalIndex !== -1 ? originalIndex : 0;
+                  return (
+                    <tr key={b.id}>
+                      <td><strong>{displayIndex + 1}.</strong></td>
+                      <td>
+                        <div className="blog-table-img-holder">
+                          <img
+                            src={getImageUrl(b.image || b.image_path)}
+                            alt={b.title}
+                            onError={(e) => {
+                              e.target.src = "https://placehold.co/600x400?text=No+Image";
+                            }}
+                          />
+                        </div>
+                      </td>
+                      <td><strong>{b.title}</strong></td>
+                      <td>{b.author || "Admin"}</td>
+                      <td>{b.day} {b.month} {b.year || currentYear}</td>
+                      <td>
+                        <p className="blog-desc-cell" title={b.description}>{b.description}</p>
+                      </td>
+                      <td>
+                        <div className="blog-actions-cell">
+                          <button onClick={() => handleEdit(b)} className="btn-action-edit">Edit</button>
+                          <button
+                            onClick={() =>
+                              setPendingDelete(() => () => handleDelete(b.id))
+                            }
+                            className="btn-action-delete"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
+              ) : (
+                <tr>
+                  <td colSpan="7" style={{ textAlign: "center", padding: "2rem" }}>
+                    {searchQuery ? "No matching blogs found." : "No blogs available. Add some!"}
                   </td>
                 </tr>
-              ))}
+              )}
             </tbody>
           </table>
         </div>

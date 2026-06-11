@@ -29,6 +29,8 @@ export default function ProductDetailPage() {
 
   const title = product?.tool_name || product?.subcategory || "Product";
   const image = product?.product_image ? `${import.meta.env.VITE_API_BASE_URL}${product.product_image}` : "";
+  const rawDesc = product?.summary_note || "Explore precision engineering tools from Reddiar Tools.";
+  const metaDesc = rawDesc.length > 160 ? rawDesc.substring(0, 157) + "..." : rawDesc;
 
   return (
     <>
@@ -37,7 +39,7 @@ export default function ProductDetailPage() {
         data={product}
         fallback={{
           meta_title: `${title} | Reddiar Tools`,
-          meta_description: product?.summary_note || "Explore precision engineering tools from Reddiar Tools.",
+          meta_description: metaDesc,
           og_image: image,
           og_type: "product"
         }}

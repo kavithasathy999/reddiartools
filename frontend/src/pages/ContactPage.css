@@ -378,16 +378,25 @@
 }
 
 .section-grid-title {
+  width: fit-content;
+  background: #0060aa;
+  color: #ffffff;
+  padding: 10px 26px;
+  border-radius: 8px;
   font-size: 1.4rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  margin: 0 0 28px 0;
+  margin: 0 auto 28px;
+  text-align: center;
 }
 
 .grid-col-3 {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
   gap: 24px;
+  width: 100%;
 }
 
 .sleek-location-card {
@@ -396,6 +405,16 @@
   border-radius: 20px;
   padding: 24px;
   box-shadow: 0 4px 20px -12px rgba(15, 23, 42, 0.05);
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sleek-location-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
 }
 
 .card-header {
@@ -596,7 +615,6 @@
   }
 
   .grid-col-3{
-    grid-template-columns:repeat(2,1fr);
     gap:20px;
   }
 
@@ -618,7 +636,7 @@
   .contact-hero-banner { padding: 60px 16px; }
   .banner-overlay-content h1 { font-size: 2rem; }
   .split-hero-layout { flex-direction: column; }
-  .grid-col-3 { grid-template-columns: 1fr; }
+  .grid-col-3 { }
   .form-row-twin { grid-template-columns: 1fr; gap: 18px; margin-bottom: 18px; }
   .form-row-twin .input-box { margin-bottom: 0; }
   .input-box { margin-bottom: 18px; }
@@ -686,10 +704,10 @@
   .section-grid-title{
     font-size:1.2rem;
     margin-bottom:20px;
+    text-align:center;
   }
 
   .grid-col-3{
-    grid-template-columns:1fr;
     gap:18px;
   }
 

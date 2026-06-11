@@ -35,6 +35,9 @@ export default function BlogDetailPage() {
     return `${import.meta.env.VITE_API_BASE_URL}${img}`;
   };
 
+  const rawDesc = blog?.description || "Read engineering insights from Reddiar Tools.";
+  const metaDesc = rawDesc.length > 160 ? rawDesc.substring(0, 157) + "..." : rawDesc;
+
   return (
     <>
       <SEO
@@ -42,7 +45,7 @@ export default function BlogDetailPage() {
         data={blog}
         fallback={{
           meta_title: `${blog?.title || "Blog"} | Reddiar Tools`,
-          meta_description: blog?.description || "Read engineering insights from Reddiar Tools.",
+          meta_description: metaDesc,
           og_image: blog?.image_path || blog?.image ? getImageUrl(blog.image_path || blog.image) : "",
           og_type: "article"
         }}

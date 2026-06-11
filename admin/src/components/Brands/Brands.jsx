@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { toast } from "react-toastify";
 import { ToastContainer } from "react-toastify";
+import { Search } from "lucide-react";
 import DeleteConfirmModal from "../DeleteConfirmModal";
 import "./Brands.css";
 
@@ -16,6 +17,15 @@ function Brands() {
   const [editId, setEditId] = useState(null);
   const [existingImage, setExistingImage] = useState("");
   const [pendingDelete, setPendingDelete] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredBrands = useMemo(() => {
+    if (!searchQuery) return brands;
+    const lower = searchQuery.toLowerCase();
+    return brands.filter((brand) =>
+      (brand.brand_name || "").toLowerCase().includes(lower)
+    );
+  }, [brands, searchQuery]);
 
   const fetchBrands = async () => {
     try {
@@ -158,6 +168,17 @@ function Brands() {
         </button>
       </div>
 
+      <div className="admin-search-container">
+        <Search className="admin-search-icon" />
+        <input
+          type="text"
+          className="admin-search-input"
+          placeholder="Search brand..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+      </div>
+
       <div className="brands-display-section">
         <div className="brands-header" style={{ marginBottom: "15px" }}>
           <p className="brands-subtitle">Live brands Workspace</p>
@@ -173,54 +194,58 @@ function Brands() {
               </tr>
             </thead>
             <tbody>
-              {brands.length > 0 ? (
-                brands.map((brand, index) => (
-                  <tr key={brand.id}>
-                    <td>{index + 1}.</td>
-                    <td>
-                      <div className="brands-table-img-holder">
-                        {brand.brand_image ? (
-                          <img
-                            src={getBrandImageUrl(brand.brand_image)}
-                            alt={brand.brand_name}
-                            onError={(e) => {
-                              e.target.src = "https://placehold.co/600x400?text=No+Image";
-                            }}
-                          />
-                        ) : (
-                          <span className="no-image-text">No Logo</span>
-                        )}
-                      </div>
-                    </td>
-                    <td>
-                      <strong>{brand.brand_name}</strong>
-                    </td>
-                    <td>
-                      <div className="brands-actions-cell">
-                        <button
-                          type="button"
-                          className="brand-action-edit"
-                          onClick={() => openEditModal(brand)}
-                        >
-                          Edit
-                        </button>
-                        <button
-                          type="button"
-                          className="brand-action-delete"
-                          onClick={() =>
-                            setPendingDelete(() => () => handleDelete(brand.id))
-                          }
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
+              {filteredBrands.length > 0 ? (
+                filteredBrands.map((brand) => {
+                  const originalIndex = brands.findIndex((b) => b.id === brand.id);
+                  const displayIndex = originalIndex !== -1 ? originalIndex : 0;
+                  return (
+                    <tr key={brand.id}>
+                      <td>{displayIndex + 1}.</td>
+                      <td>
+                        <div className="brands-table-img-holder">
+                          {brand.brand_image ? (
+                            <img
+                              src={getBrandImageUrl(brand.brand_image)}
+                              alt={brand.brand_name}
+                              onError={(e) => {
+                                e.target.src = "https://placehold.co/600x400?text=No+Image";
+                              }}
+                            />
+                          ) : (
+                            <span className="no-image-text">No Logo</span>
+                          )}
+                        </div>
+                      </td>
+                      <td>
+                        <strong>{brand.brand_name}</strong>
+                      </td>
+                      <td>
+                        <div className="brands-actions-cell">
+                          <button
+                            type="button"
+                            className="brand-action-edit"
+                            onClick={() => openEditModal(brand)}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            className="brand-action-delete"
+                            onClick={() =>
+                              setPendingDelete(() => () => handleDelete(brand.id))
+                            }
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
               ) : (
                 <tr>
                   <td colSpan="4" style={{ textAlign: "center", padding: "2rem" }}>
-                    No brands available. Add some!
+                    {searchQuery ? "No matching brands found." : "No brands available. Add some!"}
                   </td>
                 </tr>
               )}

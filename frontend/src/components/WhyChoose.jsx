@@ -6,7 +6,7 @@ import drillerVideo from "../assets/drillervideo.mp4";
 const WhyChoose = () => {
   const features = [
     { id: 1, icon: <FiAward />, title: "One-Stop Tooling Source", desc: "Wide range of CNC & conventional (lathe) cutting tools and related products — all in one place." },
-    { id: 2, icon: <FiTool />, title: "Trusted Quality Products", desc: "Leading global brands and reliable proven alternatives for consistent performance and reduced cost." },
+    { id: 2, icon: <FiTool />, title: "Leading Brands & Cost Economical Quality Alternative", desc: "Leading global brands and reliable proven alternatives for consistent performance and reduced cost." },
     { id: 3, icon: <FiUsers />, title: "Industry Experience & Support", desc: "Practical industry experience, technical knowledge, and tool selection support for every application." },
     { id: 4, icon: <FiShield />, title: "Competitive & Fair Pricing", desc: "Value-driven pricing with consistent supply to keep your operations running without interruption." },
     { id: 5, icon: <FiTruck />, title: "Quick Delivery & Ready Stock", desc: "Short lead times for special tools and ready stock of standard tools for fast dispatch." },

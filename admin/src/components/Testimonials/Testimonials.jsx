@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
+import { Search } from "lucide-react";
 import DeleteConfirmModal from "../DeleteConfirmModal";
 import "./Testimonials.css";
 
@@ -16,6 +17,18 @@ const Testimonials = () => {
     review: "",
     rating: 5,
   });
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredTestimonials = useMemo(() => {
+    if (!searchQuery) return testimonials;
+    const lower = searchQuery.toLowerCase();
+    return testimonials.filter((item) =>
+      (item.name || "").toLowerCase().includes(lower) ||
+      (item.designation || "").toLowerCase().includes(lower) ||
+      (item.company || "").toLowerCase().includes(lower) ||
+      (item.review || "").toLowerCase().includes(lower)
+    );
+  }, [testimonials, searchQuery]);
 
   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
   const API_URL = `${API_BASE_URL}/api/testimonials`;
@@ -155,6 +168,18 @@ const Testimonials = () => {
               + Add Testimonials
             </button>
           </div>
+
+          <div className="admin-search-container">
+            <Search className="admin-search-icon" />
+            <input
+              type="text"
+              className="admin-search-input"
+              placeholder="Search testimonials..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+
           <div className="table-responsive">
             <table className="table testimonial-table align-middle">
               <thead>
@@ -168,40 +193,44 @@ const Testimonials = () => {
                 </tr>
               </thead>
               <tbody>
-                {testimonials.length > 0 ? (
-                  testimonials.map((item, index) => (
-                    <tr key={item._id || item.id}>
-                      <td>{index + 1}.</td>
-                      <td>{item.name}</td>
-                      <td>{item.designation}</td>
-                      <td>{item.company}</td>
-                      <td>{item.rating} ★</td>
-                      <td>
-                        <div className="d-flex justify-content-center gap-2">
-                          <button
-                            className="btn btn-primary btn-sm"
-                            onClick={() => handleEdit(item)}
-                          >
-                            Edit
-                          </button>
-                          <button
-                            className="btn btn-danger btn-sm"
-                            onClick={() =>
-                              setPendingDelete(() => () =>
-                                handleDelete(item._id || item.id)
-                              )
-                            }
-                          >
-                            Delete
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))
+                {filteredTestimonials.length > 0 ? (
+                  filteredTestimonials.map((item) => {
+                    const originalIndex = testimonials.findIndex((t) => (t._id || t.id) === (item._id || item.id));
+                    const displayIndex = originalIndex !== -1 ? originalIndex : 0;
+                    return (
+                      <tr key={item._id || item.id}>
+                        <td>{displayIndex + 1}.</td>
+                        <td>{item.name}</td>
+                        <td>{item.designation}</td>
+                        <td>{item.company}</td>
+                        <td>{item.rating} ★</td>
+                        <td>
+                          <div className="d-flex justify-content-center gap-2">
+                            <button
+                              className="btn btn-primary btn-sm"
+                              onClick={() => handleEdit(item)}
+                            >
+                              Edit
+                            </button>
+                            <button
+                              className="btn btn-danger btn-sm"
+                              onClick={() =>
+                                setPendingDelete(() => () =>
+                                  handleDelete(item._id || item.id)
+                                )
+                              }
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })
                 ) : (
                   <tr>
-                    <td colSpan="5" className="text-center empty-table-message">
-                      No testimonials found
+                    <td colSpan="6" className="text-center empty-table-message">
+                      {searchQuery ? "No matching testimonials found." : "No testimonials found"}
                     </td>
                   </tr>
                 )}

@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { ToastContainer, toast } from "react-toastify";
+import { ChevronDown, Search } from "lucide-react";
 import "./SeoSettings.css";
 
 const fixedPages = [
@@ -42,6 +43,10 @@ export default function SeoSettings() {
   const [selectedLabel, setSelectedLabel] = useState("Home Page");
   const [form, setForm] = useState(defaultSeo);
   const [loading, setLoading] = useState(false);
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const dropdownRef = useRef(null);
 
   useEffect(() => {
     fetch(`${import.meta.env.VITE_API_BASE_URL}/api/categories`)
@@ -103,6 +108,20 @@ export default function SeoSettings() {
     return options;
   }, [customData, products]);
 
+  const filteredOptions = useMemo(() => {
+    if (!searchQuery) return pageOptions;
+    const lowerQuery = searchQuery.toLowerCase();
+    return pageOptions.filter(
+      (item) =>
+        (item.label || "").toLowerCase().includes(lowerQuery) ||
+        (item.path || "").toLowerCase().includes(lowerQuery)
+    );
+  }, [pageOptions, searchQuery]);
+
+  const selectedOption = useMemo(() => {
+    return pageOptions.find((item) => item.key === selectedKey) || pageOptions[0];
+  }, [pageOptions, selectedKey]);
+
   const loadSeo = async (pageKey, label) => {
     setLoading(true);
     try {
@@ -129,13 +148,26 @@ export default function SeoSettings() {
     }
   }, [pageOptions]);
 
-  const handleSelect = (e) => {
-    const option = pageOptions.find((item) => item.key === e.target.value);
-    if (!option) return;
+  const handleSelectOption = (option) => {
     setSelectedKey(option.key);
     setSelectedLabel(option.label);
     loadSeo(option.key, option.label);
+    setIsOpen(false);
+    setSearchQuery("");
   };
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+        setSearchQuery("");
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -177,15 +209,47 @@ export default function SeoSettings() {
       </div>
 
       <div className="seo-panel">
-        <div className="seo-picker">
+        <div className="seo-picker" ref={dropdownRef}>
           <label>Choose Page</label>
-          <select value={selectedKey} onChange={handleSelect}>
-            {pageOptions.map((item) => (
-              <option key={item.key} value={item.key}>
-                {item.label} ({item.path})
-              </option>
-            ))}
-          </select>
+          <div className={`custom-select-wrapper ${isOpen ? "is-open" : ""}`}>
+            <div className="custom-select-trigger" onClick={() => setIsOpen(!isOpen)}>
+              <span>
+                {selectedOption ? `${selectedOption.label}` : "Select Page..."}
+              </span>
+              <ChevronDown className="custom-select-arrow" />
+            </div>
+
+            {isOpen && (
+              <div className="custom-select-menu">
+                <div className="custom-select-search-container">
+                  <Search className="custom-select-search-icon" />
+                  <input
+                    type="text"
+                    className="custom-select-search-input"
+                    placeholder="Search page..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    autoFocus
+                  />
+                </div>
+                <div className="custom-select-options-list">
+                  {filteredOptions.length > 0 ? (
+                    filteredOptions.map((item) => (
+                      <div
+                        key={item.key}
+                        className={`custom-select-option ${item.key === selectedKey ? "is-selected" : ""}`}
+                        onClick={() => handleSelectOption(item)}
+                      >
+                        <span className="option-label">{item.label}</span>                    
+                      </div>
+                    ))
+                  ) : (
+                    <div className="custom-select-no-results">No pages found</div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         <form className="seo-form" onSubmit={handleSave}>

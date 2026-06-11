@@ -7,15 +7,20 @@ function defaultOgImage() {
 }
 
 function setMeta(selector, attr, value) {
-  if (!value) return;
+  const cleanValue = value || "";
   let tag = document.head.querySelector(selector);
   if (!tag) {
+    if (!cleanValue) return;
     tag = document.createElement("meta");
     const match = selector.match(/\[(name|property)="([^"]+)"\]/);
     if (match) tag.setAttribute(match[1], match[2]);
     document.head.appendChild(tag);
   }
-  tag.setAttribute(attr, value);
+  if (cleanValue) {
+    tag.setAttribute(attr, cleanValue);
+  } else {
+    tag.remove();
+  }
 }
 
 function setCanonical(value) {
@@ -47,11 +52,22 @@ function applySeo(seo) {
 }
 
 export default function SEO({ pageKey, fallback = {}, data }) {
-  
+  const fallbackTitle = fallback.meta_title;
+  const fallbackDesc = fallback.meta_description;
+  const fallbackImage = fallback.og_image;
+  const fallbackType = fallback.og_type;
+
   useEffect(() => {
     let cancelled = false;
+    const fallbackObj = {
+      meta_title: fallbackTitle,
+      meta_description: fallbackDesc,
+      og_image: fallbackImage,
+      og_type: fallbackType
+    };
+
     if (data) {
-      const merged = { ...fallback };
+      const merged = { ...fallbackObj };
       Object.entries(data).forEach(([key, value]) => {
         if (key.startsWith("og_") || key === "canonical_url") return;
         if (value !== null && value !== undefined && value !== "") merged[key] = value;
@@ -64,20 +80,20 @@ export default function SEO({ pageKey, fallback = {}, data }) {
       try {
         const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/seo/${encodeURIComponent(pageKey)}`);
         const seo = await res.json();
-        const merged = { ...fallback };
+        const merged = { ...fallbackObj };
         Object.entries(seo || {}).forEach(([key, value]) => {
           if (key.startsWith("og_") || key === "canonical_url") return;
           if (value !== null && value !== undefined && value !== "") merged[key] = value;
         });
         if (!cancelled) applySeo(merged);
       } catch {
-        if (!cancelled) applySeo(fallback);
+        if (!cancelled) applySeo(fallbackObj);
       }
     }
     loadSeo();
     return () => {
       cancelled = true;
     };
-  }, [pageKey, data, fallback]);
+  }, [pageKey, data, fallbackTitle, fallbackDesc, fallbackImage, fallbackType]);
   return null;
 }

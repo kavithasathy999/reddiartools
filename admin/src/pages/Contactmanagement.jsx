@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
-import { Trash2, Inbox, Eye, X } from 'lucide-react';
+import { Trash2, Inbox, Eye, X, Search } from 'lucide-react';
 import './Contactmanagement.css';
 
 const Contactmanagement = () => {
@@ -10,6 +10,23 @@ const Contactmanagement = () => {
   const [selectedMessage, setSelectedMessage] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredMessages = useMemo(() => {
+    if (!searchQuery) return messages;
+    const lower = searchQuery.toLowerCase();
+    return messages.filter((msg) =>
+      (msg.full_name || "").toLowerCase().includes(lower) ||
+      (msg.email || "").toLowerCase().includes(lower) ||
+      (msg.company_name || "").toLowerCase().includes(lower) ||
+      (msg.mobile || "").toLowerCase().includes(lower) ||
+      (msg.designation || "").toLowerCase().includes(lower)
+    );
+  }, [messages, searchQuery]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery]);
   
   const API_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 
@@ -56,8 +73,8 @@ const Contactmanagement = () => {
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentItems = messages.slice(indexOfFirstItem, indexOfLastItem);
-  const totalPages = Math.ceil(messages.length / itemsPerPage);
+  const currentItems = filteredMessages.slice(indexOfFirstItem, indexOfLastItem);
+  const totalPages = Math.ceil(filteredMessages.length / itemsPerPage);
 
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
@@ -68,8 +85,19 @@ const Contactmanagement = () => {
       <div className="contact-management-header">
         <h1>Contact Form Enquiries</h1>
         <div className="total-badge">
-          Total Enquiries: {messages.length}
+          Total Enquiries: {filteredMessages.length}
         </div>
+      </div>
+
+      <div className="admin-search-container">
+        <Search className="admin-search-icon" />
+        <input
+          type="text"
+          className="admin-search-input"
+          placeholder="Search enquiries..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
       </div>
 
       <div className="contact-management-card">
@@ -77,10 +105,10 @@ const Contactmanagement = () => {
           <div className="empty-state">
             <p>Loading messages...</p>
           </div>
-        ) : messages.length === 0 ? (
+        ) : filteredMessages.length === 0 ? (
           <div className="empty-state">
             <Inbox size={48} color="#94a3b8" />
-            <p>No contact messages found.</p>
+            <p>{searchQuery ? "No matching enquiries found." : "No contact messages found."}</p>
           </div>
         ) : (
           <div className="table-responsive">

@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import { FaChevronDown } from "react-icons/fa";
+import { Search } from "lucide-react";
 import DeleteConfirmModal from "../../components/DeleteConfirmModal";
 import "./ManageProducts.css";
 
@@ -68,6 +69,7 @@ function ManageProducts() {
   const [currentImage, setCurrentImage] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [pendingDelete, setPendingDelete] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const filterCatRef = useRef(null);
   const filterSubRef = useRef(null);
@@ -81,7 +83,11 @@ function ManageProducts() {
   const filteredImages = savedImages.filter((item) => {
     const matchesCategory = !selectedCategory || item.category_type === selectedCategory;
     const matchesSubcategory = !selectedSubcategory || item.subcategory === selectedSubcategory;
-    return matchesCategory && matchesSubcategory;
+    const matchesSearch = !searchQuery ||
+      (item.tool_name || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (item.summary_note || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (item.subcategory || "").toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSubcategory && matchesSearch;
   });
   const totalPages = Math.max(1, Math.ceil(filteredImages.length / TABLE_ITEMS_PER_PAGE));
   const safeCurrentPage = Math.min(currentPage, totalPages);
@@ -129,7 +135,7 @@ function ManageProducts() {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedCategory, selectedSubcategory]);
+  }, [selectedCategory, selectedSubcategory, searchQuery]);
 
   const fetchCustomCategories = async () => {
     try {
@@ -440,6 +446,31 @@ function ManageProducts() {
                 )}
               </div>
             )}
+          </div>
+        </div>
+
+        <div className="cnc-form-group" style={{ flex: 1 }}>
+          <label className="cnc-form-label">Search Products</label>
+          <div className="custom-dropdown-selected" style={{ cursor: "text", boxSizing: "border-box", margin: 0, width: "100%" }}>
+            <Search className="admin-search-icon" style={{ marginRight: "8px", color: "#98a2b3", width: "16px", height: "16px", flexShrink: 0 }} />
+            <input
+              type="text"
+              className="admin-search-input"
+              placeholder="Search products..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              style={{
+                width: "100%",
+                height: "100%",
+                border: "none",
+                outline: "none",
+                padding: 0,
+                fontSize: "14px",
+                color: "#182230",
+                background: "transparent",
+                boxShadow: "none"
+              }}
+            />
           </div>
         </div>
       </div>

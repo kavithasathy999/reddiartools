@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
+import { Search } from "lucide-react";
 import "react-toastify/dist/ReactToastify.css";
 import DeleteConfirmModal from "./DeleteConfirmModal";
 import "../pages/Products/ManageProducts.css";
@@ -20,6 +21,7 @@ function Subcategory() {
   const [subcategoryFilter, setSubcategoryFilter] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [pendingDelete, setPendingDelete] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const subcategoryRows = useMemo(() => {
     return Object.entries(subcategoriesMap).flatMap(([categoryValue, subs]) =>
@@ -40,9 +42,12 @@ function Subcategory() {
       const matchesCategory = !categoryFilter || row.categoryValue === categoryFilter;
       const matchesSubcategory =
         !subcategoryFilter || `${row.categoryValue}||${row.subcategoryName}` === subcategoryFilter;
-      return matchesCategory && matchesSubcategory;
+      const matchesSearch = !searchQuery ||
+        (row.subcategoryName || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (row.categoryName || "").toLowerCase().includes(searchQuery.toLowerCase());
+      return matchesCategory && matchesSubcategory && matchesSearch;
     });
-  }, [categoryFilter, subcategoryFilter, subcategoryRows]);
+  }, [categoryFilter, subcategoryFilter, subcategoryRows, searchQuery]);
   const totalPages = Math.max(1, Math.ceil(filteredSubcategoryRows.length / TABLE_ITEMS_PER_PAGE));
   const safeCurrentPage = Math.min(currentPage, totalPages);
   const pageStartIndex = (safeCurrentPage - 1) * TABLE_ITEMS_PER_PAGE;
@@ -69,7 +74,7 @@ function Subcategory() {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [categoryFilter, subcategoryFilter]);
+  }, [categoryFilter, subcategoryFilter, searchQuery]);
 
   const saveCategories = async (nextCategories, nextSubMap) => {
     const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/categories/save`, {
@@ -199,6 +204,17 @@ function Subcategory() {
         <button type="button" className="cnc-add-product-btn" onClick={openAddModal}>
           + SubCategory
         </button>
+      </div>
+
+      <div className="admin-search-container">
+        <Search className="admin-search-icon" />
+        <input
+          type="text"
+          className="admin-search-input"
+          placeholder="Search subcategory..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
       </div>
 
       <div className="cnc-inline-add-box" style={{ maxWidth: "760px", marginTop: "16px" }}>

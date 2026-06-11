@@ -25,36 +25,10 @@ const locations = [
     country: 'India',
     flagUrl: 'https://flagcdn.com/w80/in.png',
     city: 'Chennai (HQ)',
-    address: 'No.220, MTH Road, Mannurpet, Ambattur estate, Near Bharat Petrol Bunk, Chennai - 600050',
-    phone: '+91 9940384664, 044 46606205',
-    email: 'contact@reddiartools.com'
-  },
-  {
-    id: 'malaysia',
-    country: 'Malaysia',
-    flagUrl: 'https://flagcdn.com/w80/my.png',
-    city: 'Kuala Lumpur',
-    address: 'Suite 15.02, Level 15, Menara IMC, 8 Jalan Sultan Ismail, 50250 Kuala Lumpur, Malaysia',
-    phone: '+60 3-2035 6888',
-    email: 'malaysia.sales@reddiartools.com'
-  },
-  {
-    id: 'srilanka',
-    country: 'Sri Lanka',
-    flagUrl: 'https://flagcdn.com/w80/lk.png',
-    city: 'Colombo',
-    address: 'Level 26, East Tower, World Trade Center, Echelon Square, Colombo 00100, Sri Lanka',
-    phone: '+94 11 235 6000',
-    email: 'sl.support@reddiartools.com'
-  },
-  {
-    id: 'singapore',
-    country: 'Singapore',
-    flagUrl: 'https://flagcdn.com/w80/sg.png',
-    city: 'Singapore Central',
-    address: '10 Collyer Quay, #10-01 Ocean Financial Centre, Singapore 049315',
-    phone: '+65 6808 6000',
-    email: 'sg.office@reddiartools.com'
+    address: 'No.237, Reddiar Tools Centre, Kannappar Thidal, <br /> Chennai - 600003.',
+    phone: '+91 86100 26886, +91 9940084664',
+    store: '+91 9176299942',
+    email: 'info@reddiartools.com'
   }
 ];
 
@@ -139,7 +113,7 @@ function ContactPage() {
         fullName: formData.fullName,
         designation: formData.designation,
         email: formData.email,
-        mobile: formData.mobile, 
+        mobile: formData.mobile,
         countryCode: formData.countryCode,
         companyName: formData.companyName,
         subject: formData.subject,
@@ -226,9 +200,9 @@ function ContactPage() {
                   <div style={{ paddingTop: '2px' }}>
                     <p className="label-text">Address</p>
                     <p style={{ color: '#374151', fontWeight: 500, lineHeight: 1.6, margin: 0 }}>
-                      No.220, MTH Road, Mannurpet,<br />
-                      Ambattur estate, Near Bharat Petrol Bunk,<br />
-                      Chennai - 600050
+                      <strong>Reddiar Tools Private Limited</strong><br />
+                      No.220, MTH Road, Mannurpet, Ambattur estate,
+                      Near Bharat Petrol Bunk, Chennai - 600050.
                     </p>
                   </div>
                 </div>
@@ -236,21 +210,20 @@ function ContactPage() {
                 <div style={{ borderTop: '1px solid #f3f4f6', paddingTop: '2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
 
                   <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                    <div className="icon-box"><User className="text-red-600" size={20} /></div>
+                    <div className="icon-box"><Phone className="text-red-600" size={20} /></div>
                     <div>
-                      <p className="label-text">Business Head</p>
-                      <a href="tel:+919940384664" className="info-link">+91 9940384664</a>
+                      <p className="label-text">Business Head Contact</p>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                        <a href="tel:+919176299942" className="info-link">+91 9176299942</a>
+                      </div>
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                    <div className="icon-box"><Phone className="text-red-600" size={20} /></div>
+                    <div className="icon-box"><Building className="text-red-600" size={20} /></div>
                     <div>
-                      <p className="label-text">Office Line</p>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                        <a href="tel:+919940384464" className="info-link">+91 9940384464</a>
-                        <a href="tel:+04446606205" className="info-link">044 46606205</a>
-                      </div>
+                      <p className="label-text">Office Contact</p>
+                        <a href="tel:+918610026886" className="info-link">044 46606205</a>
                     </div>
                   </div>
 
@@ -258,8 +231,8 @@ function ContactPage() {
                     <div className="icon-box"><Mail className="text-red-600" size={20} /></div>
                     <div>
                       <p className="label-text">Email</p>
-                      <a href="mailto:contact@reddiartools.com" className="info-link" style={{ color: '#dc2626' }}>
-                        contact@reddiartools.com
+                      <a href="mailto:info@reddiartools.com" className="info-link" style={{ color: '#dc2626' }}>
+                        info@reddiartools.com
                       </a>
                     </div>
                   </div>
@@ -440,7 +413,7 @@ function ContactPage() {
         </div>
 
         <div className="locations-grid-section">
-          <h3 className="section-grid-title">Branches</h3>
+          <h3 className="section-grid-title">Branch</h3>
           <div className="grid-col-3">
             {locations.map((loc) => (
               <div key={loc.id} className="sleek-location-card">
@@ -450,11 +423,11 @@ function ContactPage() {
                   </span>
                   <span className="card-hub-tag">{loc.city.includes('HQ') ? 'HQ Base' : 'Offshore'}</span>
                 </div>
-                <h4 className="card-title">{loc.country} Division</h4>
                 <p className="card-subtitle">{loc.city}</p>
-                <p className="card-address">{loc.address}</p>
+                <p className="card-address" dangerouslySetInnerHTML={{ __html: loc.address }} />
                 <div className="card-footer-info">
                   <div className="footer-line"><Phone size={14} /> <span>{loc.phone}</span></div>
+                  {loc.store && <div className="footer-line"><Building size={14} /> <span>{loc.store}</span></div>}
                   <div className="footer-line"><Mail size={14} /> <span className="truncate">{loc.email}</span></div>
                 </div>
               </div>

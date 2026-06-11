@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 import logo from "../../src/assets/image1.png";
 import {
   FaFacebookF,
-  FaTwitter,
   FaInstagram,
   FaYoutube,
 } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import "./Footer.css";
 
 const Footer = () => {
@@ -25,15 +25,12 @@ const Footer = () => {
               <img src={logo} alt="Logo" className="brand-logo" />
             </Link>
             <p>
-              Reddiar Tools is your trusted destination for premium quality industrial
-              and hand tools. Browse our wide range of products, explore detailed
-              specifications, enquire directly. We bring the right tools to right hands.
+              Reddiar Tools is trusted one stop destination for all kinds of cutting tools, toolings and related products. Browse our wide range of products, explore , enquire directly. We bring the right tools to right hands.
             </p>
             <div className="social-icons">
               <a href="#" aria-label="Facebook"><FaFacebookF /></a>
-              <a href="#" aria-label="Twitter"><FaTwitter /></a>
+              <a href="#" aria-label="X (formerly Twitter)"><FaXTwitter /></a>
               <a href="#" aria-label="Instagram"><FaInstagram /></a>
-              <a href="#" aria-label="YouTube"><FaYoutube /></a>
             </div>
           </div>
 
@@ -48,47 +45,43 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div className="footer-col">
-            <h4>Our Products</h4>
-            <ul>
-              <li><a href="#" onClick={(e) => e.preventDefault()}>Hand Tools</a></li>
-              <li><a href="#" onClick={(e) => e.preventDefault()}>Power Tools</a></li>
-              <li><a href="#" onClick={(e) => e.preventDefault()}>Measuring Tools</a></li>
-              <li><a href="#" onClick={(e) => e.preventDefault()}>Safety Equipment</a></li>
-              <li><a href="#" onClick={(e) => e.preventDefault()}>Industrial Tools</a></li>
-            </ul>
+          <div className="footer-col address-col">
+            <h4>Address</h4>
+            <div className="contact-info">
+              <p className="address-text">
+                <strong>Reddiar Tools Private Limited</strong><br />
+                No.220, MTH Road, Mannurpet, Ambattur estate,
+                Near Bharat Petrol Bunk,<br /> Chennai - 600050.
+              </p>
+            </div>
           </div>
 
           <div className="footer-col contact-col">
             <h4>Contact Us</h4>
             <div className="contact-info">
-              <p className="address-text">
-                <strong>Reddiar Tools Private Limited</strong><br />
-                No.220, MTH Road, Mannurpet, Ambattur estate,<br />
-                Near Bharat Petrol Bunk, <br />Chennai - 600050.
-              </p>
-              <div class="contact-item">
+              <div className="contact-item">
                 <strong>Business Head Contact</strong>
                 <p>
-                  <a href="https://wa.me/919940384664" target="_blank" rel="noopener noreferrer" class="whatsapp-link">
-                    <i class="fab fa-whatsapp"></i> +91 9940384664
+                  <a href="https://wa.me/919940384664" target="_blank" rel="noopener noreferrer" className="whatsapp-link">
+                    <i className="fab fa-whatsapp"></i> +91 9940384664
                   </a>
                 </p>
               </div>
-              <div class="contact-item">
+              <div className="contact-item">
                 <strong>Office Contact</strong>
                 <p>
-                  <a href="https://wa.me/919940384464" target="_blank" rel="noopener noreferrer" class="whatsapp-link">
-                    <i class="fab fa-whatsapp"></i> +91 9940384464,
-                  </a><br />
-                  <a href="tel:04446606205" class="phone-link">
-                    <i class="fas fa-phone-alt"></i> 044 46606205
+                  <a href="tel:04446606205" className="phone-link">
+                    <i className="fas fa-phone-alt"></i> 044 46606205
                   </a>
                 </p>
               </div>
               <div className="contact-item">
                 <strong>Official Email Address</strong>
-                <p><a href="mailto:contact@reddiartools.com">contact@reddiartools.com</a></p>
+                <p>
+                  <a href="mailto:contact@reddiartools.com" className="email-link">
+                    <i className="fas fa-envelope"></i> contact@reddiartools.com
+                  </a>
+                </p>
               </div>
             </div>
           </div>

@@ -262,3 +262,46 @@ textarea.form-control {
     padding: 20px;
   }
 }
+
+/* Search Input Styling */
+.admin-search-container {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #d8deea;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+  max-width: 400px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-search-container:focus-within {
+  border-color: #0060aa;
+  box-shadow: 0 0 0 3px rgba(0, 96, 170, 0.15);
+}
+
+.admin-search-icon {
+  width: 16px;
+  height: 16px;
+  color: #98a2b3;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.admin-search-input {
+  width: 100% !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  font-size: 14px !important;
+  color: #182230 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.admin-search-input::placeholder {
+  color: #98a2b3;
+}

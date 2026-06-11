@@ -110,7 +110,7 @@ export default function CategoryGrid() {
 
         <div className="catgrid--grid">
           {cards.map(({ label, icon: Icon, count, targetCats }) => (
-            <Link key={label} to="/products" state={{ openCats: targetCats }} className="catgrid--card">
+            <Link key={label} to={targetCats[0] ? `/products/category/${targetCats[0]}` : "/products"} className="catgrid--card">
               <div className="catgrid--bg-overlay" />
               <Icon className="catgrid--icon-bg" />
               <div className="catgrid--content">

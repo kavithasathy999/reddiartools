@@ -1,5 +1,6 @@
 import { MdEmail } from "react-icons/md";
-import { FaFacebookF, FaTwitter, FaInstagram, FaYoutube, FaPinterestP } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaYoutube, FaPinterestP } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 export default function HeaderTopbar() {
   return (
@@ -8,9 +9,9 @@ export default function HeaderTopbar() {
         <div className="headertopbar--inner">
           <ul className="headertopbar--info">
             <li className="headerinfo--list">
-              <a className="headerinfo--link headerinfo--email" href="mailto:reddiar@gmail.com">
+              <a className="headerinfo--link headerinfo--email" href="mailto:contact@reddiartools.com">
                 <MdEmail size={15} color="#e61c1c" />
-                reddiar@gmail.com
+                contact@reddiartools.com
               </a>
             </li>
           </ul>
@@ -20,17 +21,11 @@ export default function HeaderTopbar() {
               <a href="#" className="headertop--sociallink" aria-label="Facebook">
                 <FaFacebookF size={13} />
               </a>
-              <a href="#" className="headertop--sociallink" aria-label="Twitter">
-                <FaTwitter size={13} />
+              <a href="#" className="headertop--sociallink" aria-label="X (formerly Twitter)">
+                <FaXTwitter size={13} />
               </a>
               <a href="#" className="headertop--sociallink" aria-label="Instagram">
                 <FaInstagram size={13} />
-              </a>
-              <a href="#" className="headertop--sociallink" aria-label="YouTube">
-                <FaYoutube size={13} />
-              </a>
-              <a href="#" className="headertop--sociallink" aria-label="Pinterest">
-                <FaPinterestP size={13} />
               </a>
             </div>
           </div>

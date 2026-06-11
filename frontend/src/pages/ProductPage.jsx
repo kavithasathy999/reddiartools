@@ -194,9 +194,31 @@ export default function ProductPage() {
     }
   }, [categorySlug, location.state]);
 
-  const handleToggleCat = (id) => setOpenCatIds((prev) => 
-    prev.includes(id) ? prev.filter((p) => p !== id) : [...prev, id]
-  );
+  useEffect(() => {
+    if (subcategorySlug && allCategories.length > 0) {
+      const foundSub = allCategories
+        .flatMap((cat) => cat.subcategories)
+        .find((sub) => slugify(sub) === subcategorySlug);
+      if (foundSub) {
+        setActiveSub(foundSub);
+      }
+    } else if (!subcategorySlug) {
+      setActiveSub(null);
+    }
+  }, [subcategorySlug, allCategories]);
+
+  const handleToggleCat = (id) => {
+    const isOpen = openCatIds.includes(id);
+    if (isOpen) {
+      setOpenCatIds((prev) => prev.filter((p) => p !== id));
+      if (categorySlug === id) {
+        navigate("/products");
+      }
+    } else {
+      setOpenCatIds((prev) => [...prev, id]);
+      navigate(`/products/category/${id}`);
+    }
+  };
 
   const handleSelectSub = (catId, sub) => { 
     setActiveCatId(catId); 
@@ -227,7 +249,9 @@ export default function ProductPage() {
     const q = globalSearch.toLowerCase();
     const searchCategory = categorySlug || activeCatId;
     if (searchCategory) {
-      displayedProducts = displayedProducts.filter(item => item.category_type === searchCategory);
+      displayedProducts = displayedProducts.filter(item => 
+        String(item.category_type || "").toLowerCase() === String(searchCategory).toLowerCase()
+      );
     }
     displayedProducts = displayedProducts.filter(item => 
       (item.tool_name && item.tool_name.toLowerCase().includes(q)) || 
@@ -235,12 +259,17 @@ export default function ProductPage() {
     );
   } else if (subcategorySlug) {
     displayedProducts = displayedProducts.filter(item => 
-      item.category_type === categorySlug && slugify(item.subcategory) === subcategorySlug
+      String(item.category_type || "").toLowerCase() === String(categorySlug).toLowerCase() && 
+      slugify(item.subcategory) === subcategorySlug
     );
   } else if (categorySlug) {
-    displayedProducts = displayedProducts.filter(item => item.category_type === categorySlug);
+    displayedProducts = displayedProducts.filter(item => 
+      String(item.category_type || "").toLowerCase() === String(categorySlug).toLowerCase()
+    );
   } else if (activeSub) {
-    displayedProducts = displayedProducts.filter(item => item.subcategory === activeSub);
+    displayedProducts = displayedProducts.filter(item => 
+      String(item.subcategory || "").toLowerCase() === String(activeSub).toLowerCase()
+    );
   }
 
   const totalPages = Math.max(1, Math.ceil(displayedProducts.length / PRODUCTS_PER_PAGE));

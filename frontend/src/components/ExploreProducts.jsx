@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { slugify } from "../utils/slugify";
 import "./ExploreProducts.css";
 
 const tabs = [
@@ -30,14 +32,19 @@ const ArrowIcon = () => (
 const getProductName = (product) =>
   product.tool_name || product.product_name || product.subcategory || "Product";
 
-const ProductCard = ({ product, index, onViewClick }) => {
+const ProductCard = ({ product, index, onCategoryClick }) => {
   const productName = getProductName(product);
+  const handleCardClick = () => {
+    onCategoryClick(product.category_type, product.subcategory);
+  };
+
   return (
     <div
       className="pc-card"
       style={{
         animationDelay: `${index * 0.07}s`
       }}
+      onClick={handleCardClick}
     >
       <div className="pc-card__corner pc-card__corner--tl" />
       <div className="pc-card__corner pc-card__corner--br" />
@@ -49,11 +56,22 @@ const ProductCard = ({ product, index, onViewClick }) => {
         />
       </div>
       <div className="pc-card__body">
+        {product.subcategory && (
+          <span className="pc-card__cat-badge">
+            {product.subcategory}
+          </span>
+        )}
         <h3 className="pc-card__name">
           {productName}
         </h3>
-        <button className="pc-card__btn" onClick={() => onViewClick(product)}>
-          View Details <ArrowIcon />
+        <button 
+          className="pc-card__btn" 
+          onClick={(e) => {
+            e.stopPropagation();
+            handleCardClick();
+          }}
+        >
+          View Category <ArrowIcon />
         </button>
       </div>
     </div>
@@ -61,10 +79,15 @@ const ProductCard = ({ product, index, onViewClick }) => {
 };
 
 const ExploreProducts = () => {
+  const navigate = useNavigate();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("bestSeller");
-  const [selectedProduct, setSelectedProduct] = useState(null);
+
+  const handleCategoryClick = (categoryType, subcategory) => {
+    const subUrl = subcategory ? `/${slugify(subcategory)}` : "";
+    navigate(`/products/category/${categoryType}${subUrl}`);
+  };
 
   useEffect(() => {
     fetchProductsByCategory();
@@ -140,33 +163,10 @@ const ExploreProducts = () => {
             key={product.id}
             product={product}
             index={i}
-            onViewClick={setSelectedProduct}
+            onCategoryClick={handleCategoryClick}
           />
         ))}
       </div>
-
-      {selectedProduct && (
-        <div className="ep-modal-overlay" onClick={() => setSelectedProduct(null)}>
-          <div className="ep-modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="ep-modal-close" onClick={() => setSelectedProduct(null)}>&times;</button>
-            <div className="ep-modal-body">
-              <div className="ep-modal-img-wrap">
-                <img 
-                  src={`${import.meta.env.VITE_API_BASE_URL}${selectedProduct.product_image}`} 
-                  alt={getProductName(selectedProduct)} 
-                  className="ep-modal-img"
-                />
-              </div>
-              <div className="ep-modal-info">
-                <h3>Tool name: {getProductName(selectedProduct)}</h3>
-                {selectedProduct.summary_note && (
-                  <p className="ep-modal-summary">Note: {selectedProduct.summary_note}</p>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
     </section>
   );
