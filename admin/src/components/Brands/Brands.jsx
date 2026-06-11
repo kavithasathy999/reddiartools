@@ -18,6 +18,7 @@ function Brands() {
   const [existingImage, setExistingImage] = useState("");
   const [pendingDelete, setPendingDelete] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [viewItem, setViewItem] = useState(null);
 
   const filteredBrands = useMemo(() => {
     if (!searchQuery) return brands;
@@ -223,6 +224,13 @@ function Brands() {
                         <div className="brands-actions-cell">
                           <button
                             type="button"
+                            className="brand-action-view"
+                            onClick={() => setViewItem(brand)}
+                          >
+                            View
+                          </button>
+                          <button
+                            type="button"
                             className="brand-action-edit"
                             onClick={() => openEditModal(brand)}
                           >
@@ -333,6 +341,38 @@ function Brands() {
       </div>
       </div>
       </div>
+      )}
+      {viewItem && (
+        <div className="brands-modal-overlay" onClick={() => setViewItem(null)}>
+          <div className="brand-upload-section" onClick={(e) => e.stopPropagation()}>
+            <button
+              className="brand-close-modal-btn"
+              onClick={() => setViewItem(null)}
+            >
+              &times;
+            </button>
+            <div className="brands-header">
+              <h2 className="brands-title">Brand Details</h2>
+              <p className="brands-subtitle">Read-only view of the brand details</p>
+            </div>
+            <div className="brand-view-details">
+              <div className="brand-view-field">
+                <span className="brand-view-label">Brand Name:</span>
+                <span className="brand-view-value">{viewItem.brand_name || "N/A"}</span>
+              </div>
+              <div className="brand-view-field">
+                <span className="brand-view-label">Brand Logo:</span>
+                <div className="brand-view-logo-preview">
+                  {viewItem.brand_image ? (
+                    <img src={getBrandImageUrl(viewItem.brand_image)} alt={viewItem.brand_name} />
+                  ) : (
+                    <span className="no-image-text">No Logo</span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
       <DeleteConfirmModal
         isOpen={Boolean(pendingDelete)}

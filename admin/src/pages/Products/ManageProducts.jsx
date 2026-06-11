@@ -70,6 +70,7 @@ function ManageProducts() {
   const [currentPage, setCurrentPage] = useState(1);
   const [pendingDelete, setPendingDelete] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [viewItem, setViewItem] = useState(null);
 
   const filterCatRef = useRef(null);
   const filterSubRef = useRef(null);
@@ -512,6 +513,7 @@ function ManageProducts() {
                   </td>
                   <td>
                     <div className="cnc-action-buttons">
+                      <button className="cnc-view-btn" onClick={() => setViewItem(item)}>View</button>
                       <button className="cnc-edit-btn" onClick={() => handleEditClick(item)}>Edit</button>
                       <button
                         className="cnc-delete-btn"
@@ -821,6 +823,61 @@ function ManageProducts() {
           </div>
         </div>
       </div>
+      )}
+      {viewItem && (
+        <div className="cnc-modal-overlay" onClick={() => setViewItem(null)}>
+          <div className="cnc-form-wrapper" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="cnc-close-modal-btn" onClick={() => setViewItem(null)}>&times;</button>
+            <div className="cnc-main-card">
+              <h2 className="cnc-page-title">Product Details</h2>
+              <p className="cnc-page-subtitle">Read-only view of the product details</p>
+              <div className="cnc-view-details">
+                <div className="cnc-view-field">
+                  <span className="cnc-view-label">Tool Name:</span>
+                  <span className="cnc-view-value">{viewItem.tool_name || "N/A"}</span>
+                </div>
+                <div className="cnc-view-field">
+                  <span className="cnc-view-label">Category:</span>
+                  <span className="cnc-view-value">
+                    {categories.find(c => c.value === viewItem.category_type)?.label || viewItem.category_type || "N/A"}
+                  </span>
+                </div>
+                <div className="cnc-view-field">
+                  <span className="cnc-view-label">Subcategory:</span>
+                  <span className="cnc-view-value">{viewItem.subcategory || "N/A"}</span>
+                </div>
+                <div className="cnc-view-field">
+                  <span className="cnc-view-label">Explore Type:</span>
+                  <span className="cnc-view-value">
+                    {exploreProductTypes.find((type) => type.value === viewItem.explore_type)?.label || "None"}
+                  </span>
+                </div>
+                <div className="cnc-view-field">
+                  <span className="cnc-view-label">Summary Note:</span>
+                  <p className="cnc-view-value-text">{viewItem.summary_note || "N/A"}</p>
+                </div>
+                <div className="cnc-view-field">
+                  <span className="cnc-view-label">SEO Meta Title:</span>
+                  <span className="cnc-view-value">{viewItem.meta_title || "N/A"}</span>
+                </div>
+                <div className="cnc-view-field">
+                  <span className="cnc-view-label">SEO Meta Description:</span>
+                  <p className="cnc-view-value-text">{viewItem.meta_description || "N/A"}</p>
+                </div>
+                <div className="cnc-view-field">
+                  <span className="cnc-view-label">SEO Meta Keywords:</span>
+                  <span className="cnc-view-value">{viewItem.meta_keywords || "N/A"}</span>
+                </div>
+                <div className="cnc-view-field">
+                  <span className="cnc-view-label">Product Image:</span>
+                  <div className="cnc-image-preview-box cnc-view-image-preview">
+                    <img src={`${import.meta.env.VITE_API_BASE_URL}${viewItem.product_image}`} alt={viewItem.tool_name} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
       <DeleteConfirmModal
         isOpen={Boolean(pendingDelete)}

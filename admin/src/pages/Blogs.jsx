@@ -65,6 +65,7 @@ const Blogs = () => {
 
   const [form, setForm] = useState(emptyForm);
   const [searchQuery, setSearchQuery] = useState("");
+  const [viewItem, setViewItem] = useState(null);
 
   const filteredBlogs = useMemo(() => {
     if (!searchQuery) return blogs;
@@ -311,6 +312,7 @@ const Blogs = () => {
                       </td>
                       <td>
                         <div className="blog-actions-cell">
+                          <button onClick={() => setViewItem(b)} className="btn-action-view">View</button>
                           <button onClick={() => handleEdit(b)} className="btn-action-edit">Edit</button>
                           <button
                             onClick={() =>
@@ -469,6 +471,53 @@ const Blogs = () => {
     </div>
   </div>
 )}
+      {viewItem && (
+        <div className="blog-modal-overlay" onClick={() => setViewItem(null)}>
+          <div className="blog-form-wrapper view-modal-wrapper" onClick={(e) => e.stopPropagation()}>
+            <button className="blog-close-modal-btn" onClick={() => setViewItem(null)}>&times;</button>
+            <div className="blog-admin-header">
+              <h1 className="blog-admin-title">Blog Details</h1>
+              <p className="blog-admin-subtitle">Read-only view of published article details</p>
+            </div>
+            <div className="blog-view-details">
+              <div className="blog-view-field">
+                <span className="blog-view-label">Publish Date:</span>
+                <span className="blog-view-value">{viewItem.day} {viewItem.month} {viewItem.year || currentYear}</span>
+              </div>
+              <div className="blog-view-field">
+                <span className="blog-view-label">Author Name:</span>
+                <span className="blog-view-value">{viewItem.author || "Admin"}</span>
+              </div>
+              <div className="blog-view-field">
+                <span className="blog-view-label">Blog Title:</span>
+                <span className="blog-view-value">{viewItem.title || "N/A"}</span>
+              </div>
+              <div className="blog-view-field">
+                <span className="blog-view-label">Description / Content:</span>
+                <p className="blog-view-value-text">{viewItem.description || "N/A"}</p>
+              </div>
+              <div className="blog-view-field">
+                <span className="blog-view-label">SEO Meta Title:</span>
+                <span className="blog-view-value">{viewItem.meta_title || "N/A"}</span>
+              </div>
+              <div className="blog-view-field">
+                <span className="blog-view-label">SEO Meta Description:</span>
+                <p className="blog-view-value-text">{viewItem.meta_description || "N/A"}</p>
+              </div>
+              <div className="blog-view-field">
+                <span className="blog-view-label">SEO Meta Keywords:</span>
+                <span className="blog-view-value">{viewItem.meta_keywords || "N/A"}</span>
+              </div>
+              <div className="blog-view-field">
+                <span className="blog-view-label">Feature Image:</span>
+                <div className="blog-table-img-holder blog-view-image-preview">
+                  <img src={getImageUrl(viewItem.image || viewItem.image_path)} alt={viewItem.title} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
       <DeleteConfirmModal
         isOpen={Boolean(pendingDelete)}
         onCancel={() => setPendingDelete(null)}

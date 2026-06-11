@@ -18,6 +18,7 @@ const Testimonials = () => {
     rating: 5,
   });
   const [searchQuery, setSearchQuery] = useState("");
+  const [viewItem, setViewItem] = useState(null);
 
   const filteredTestimonials = useMemo(() => {
     if (!searchQuery) return testimonials;
@@ -207,6 +208,12 @@ const Testimonials = () => {
                         <td>
                           <div className="d-flex justify-content-center gap-2">
                             <button
+                              className="btn btn-success btn-sm"
+                              onClick={() => setViewItem(item)}
+                            >
+                              View
+                            </button>
+                            <button
                               className="btn btn-primary btn-sm"
                               onClick={() => handleEdit(item)}
                             >
@@ -338,6 +345,41 @@ const Testimonials = () => {
           </div>
         </div>
       </div>
+          </div>
+        </div>
+      )}
+      {viewItem && (
+        <div className="testimonial-modal-overlay" onClick={() => setViewItem(null)}>
+          <div className="testimonial-form-wrapper" onClick={(e) => e.stopPropagation()}>
+            <button className="testimonial-close-modal-btn" onClick={() => setViewItem(null)}>&times;</button>
+            <div className="testimonial-admin-card">
+              <h2 className="testimonial-admin-title">Testimonial Details</h2>
+              <p className="testimonials-subtitle">Read-only view of customer feedback</p>
+              <div className="testimonial-view-details">
+                <div className="testimonial-view-field">
+                  <span className="testimonial-view-label">Client Name:</span>
+                  <span className="testimonial-view-value">{viewItem.name || "N/A"}</span>
+                </div>
+                <div className="testimonial-view-field">
+                  <span className="testimonial-view-label">Designation:</span>
+                  <span className="testimonial-view-value">{viewItem.designation || "N/A"}</span>
+                </div>
+                <div className="testimonial-view-field">
+                  <span className="testimonial-view-label">Company Name:</span>
+                  <span className="testimonial-view-value">{viewItem.company || "N/A"}</span>
+                </div>
+                <div className="testimonial-view-field">
+                  <span className="testimonial-view-label">Star Rating:</span>
+                  <span className="testimonial-view-value rating-stars">
+                    {"★".repeat(viewItem.rating || 5)}{"☆".repeat(5 - (viewItem.rating || 5))} ({viewItem.rating} Stars)
+                  </span>
+                </div>
+                <div className="testimonial-view-field">
+                  <span className="testimonial-view-label">Review:</span>
+                  <p className="testimonial-view-value-text">"{viewItem.review || "N/A"}"</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}

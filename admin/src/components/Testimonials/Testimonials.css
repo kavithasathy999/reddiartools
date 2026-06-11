@@ -305,3 +305,62 @@ textarea.form-control {
 .admin-search-input::placeholder {
   color: #98a2b3;
 }
+
+.btn-success {
+  background-color: #059669 !important;
+  border-color: #059669 !important;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff !important;
+  transition: 0.3s ease;
+}
+
+.btn-success:hover {
+  background-color: #047857 !important;
+  border-color: #047857 !important;
+  color: #ffffff !important;
+}
+
+.testimonial-view-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.testimonial-view-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 0.8rem;
+}
+
+.testimonial-view-label {
+  font-weight: 700;
+  color: #0060aa;
+  font-size: 0.95rem;
+}
+
+.testimonial-view-value {
+  color: #334155;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.testimonial-view-value.rating-stars {
+  color: #f59e0b;
+  font-size: 1.15rem;
+}
+
+.testimonial-view-value-text {
+  margin: 0;
+  color: #4b5563;
+  line-height: 1.6;
+  font-size: 1rem;
+  font-style: italic;
+  white-space: pre-wrap;
+}

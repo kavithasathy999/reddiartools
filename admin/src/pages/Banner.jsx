@@ -58,6 +58,7 @@ export default function BannerAdmin() {
 
   const [activeTab, setActiveTab] = useState(0);
   const [showForm, setShowForm] = useState(false);
+  const [viewItem, setViewItem] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState({ type: "", text: "" });
   const [errors, setErrors] = useState({});
@@ -378,6 +379,9 @@ export default function BannerAdmin() {
                     </td>
                     <td>
                       <div className="admin-banner--actions-cell">
+                        <button type="button" className="action-btn view" onClick={() => setViewItem(item)}>
+                          View
+                        </button>
                         <button type="button" className="action-btn edit" onClick={() => handleEditTrigger(displayIndex)}>
                           Edit
                         </button>
@@ -541,6 +545,41 @@ export default function BannerAdmin() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {viewItem && (
+        <div className="admin-banner--modal-overlay" onClick={() => setViewItem(null)}>
+          <div className="admin-banner--form-wrapper" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="admin-banner--close-modal-btn" onClick={() => setViewItem(null)}>&times;</button>
+            <div className="admin-banner--header">
+              <h2>Banner Slide Details</h2>
+              <p className="admin-banner--subtitle">Read-only view of the slide content</p>
+            </div>
+            <div className="admin-view-details">
+              <div className="admin-view-field">
+                <span className="admin-view-label">Brand Name (Badge):</span>
+                <span className="admin-view-value">{viewItem.badge || "N/A"}</span>
+              </div>
+              <div className="admin-view-field">
+                <span className="admin-view-label">Heading:</span>
+                <span className="admin-view-value">{viewItem.heading || "N/A"}</span>
+              </div>
+              <div className="admin-view-field">
+                <span className="admin-view-label">Heading Accent:</span>
+                <span className="admin-view-value accent-color">{viewItem.headingAccent || "N/A"}</span>
+              </div>
+              <div className="admin-view-field">
+                <span className="admin-view-label">Description:</span>
+                <p className="admin-view-value-text">{viewItem.desc || "N/A"}</p>
+              </div>
+              <div className="admin-view-field">
+                <span className="admin-view-label">Slide Image:</span>
+                <div className="admin-banner--preview admin-view-image-preview">
+                  <img src={getImageUrl(viewItem.image || viewItem.image_path)} alt={viewItem.badge || "Slide image"} />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}

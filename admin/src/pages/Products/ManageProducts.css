@@ -602,3 +602,61 @@
   border-color: #0060aa;
   box-shadow: 0 0 0 2px rgba(0, 96, 170, 0.1);
 }
+
+.cnc-view-btn {
+  background-color: #059669;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.cnc-view-btn:hover {
+  background-color: #047857;
+  color: #ffffff;
+}
+
+.cnc-view-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.cnc-view-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 0.8rem;
+}
+
+.cnc-view-label {
+  font-weight: 700;
+  color: #0060aa;
+  font-size: 0.95rem;
+}
+
+.cnc-view-value {
+  color: #334155;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.cnc-view-value-text {
+  margin: 0;
+  color: #475569;
+  line-height: 1.5;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+}
+
+.cnc-view-image-preview {
+  margin-top: 0.5rem;
+  max-width: 100%;
+}

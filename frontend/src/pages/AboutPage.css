@@ -144,6 +144,11 @@
   font-size: 1.15rem;
   line-height: 1.8;
   color: #444;
+  margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .leadership-row {
@@ -511,11 +516,11 @@ p, .pillar-list li {
     padding-left: 0;
     padding-top: 20px;
     margin-bottom: 40px;
-    text-align: left;
   }
   .intro-text {
     font-size: 1.05rem; 
     line-height: 1.6;
+    text-align: justify;
   }
   .leadership-row {
     flex-direction: column;
@@ -576,6 +581,8 @@ p, .pillar-list li {
   .intro-text {
     font-size: 1rem;
     letter-spacing: 0.01em;
+    line-height: 1.65;
+    text-align: justify;
   }
   .industry-tags {
     gap: 10px;

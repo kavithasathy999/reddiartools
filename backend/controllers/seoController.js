@@ -39,3 +39,11 @@ exports.listSeoPages = (req, res) => {
     res.json(rows);
   });
 };
+
+exports.deleteSeoPage = (req, res) => {
+  const { pageKey } = req.params;
+  db.query("DELETE FROM seo_pages WHERE page_key = ?", [pageKey], (err) => {
+    if (err) return res.status(500).json({ success: false, error: err.message });
+    res.json({ success: true, message: "SEO settings deleted" });
+  });
+};

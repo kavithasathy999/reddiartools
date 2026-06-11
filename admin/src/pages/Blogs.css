@@ -465,3 +465,68 @@
 .admin-search-input::placeholder {
   color: #98a2b3;
 }
+
+.btn-action-view {
+  background-color: #059669;
+  color: #ffffff;
+  border: 1px solid #059669;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-action-view:hover {
+  background-color: #047857;
+  color: #ffffff;
+  border-color: #047857;
+}
+
+.blog-view-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.blog-view-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.8rem;
+}
+
+.blog-view-label {
+  font-weight: 700;
+  color: #0060aa;
+  font-size: 0.95rem;
+}
+
+.blog-view-value {
+  color: #334155;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.blog-view-value-text {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+}
+
+.blog-view-image-preview {
+  margin-top: 0.5rem;
+  width: 100% !important;
+  max-width: 400px;
+  height: 250px !important;
+}
+
+.blog-view-image-preview img {
+  object-fit: cover;
+}

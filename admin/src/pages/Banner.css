@@ -488,3 +488,54 @@
 .admin-search-input::placeholder {
   color: #98a2b3;
 }
+
+.action-btn.view {
+  background-color: #059669;
+  color: #ffffff;
+}
+
+.action-btn.view:hover {
+  background-color: #047857;
+  color: #ffffff;
+}
+
+.admin-view-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.admin-view-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 1rem;
+}
+
+.admin-view-label {
+  font-weight: 700;
+  color: #0056b3;
+  font-size: 0.95rem;
+}
+
+.admin-view-value {
+  color: #334155;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.admin-view-value-text {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+}
+
+.admin-view-image-preview {
+  margin-top: 0.5rem;
+  max-width: 100%;
+}

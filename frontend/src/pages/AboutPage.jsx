@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import './AboutPage.css';
 import { FiSettings } from "react-icons/fi";
 import customersImg from "../assets/thousands_of_customers.png";
 import worldImg from "../assets/world_wide_supply.png";
@@ -16,6 +15,7 @@ import renewable from "../../src/assets/renewable.jpg";
 import TopArrow from '../components/TopArrow';
 import WhatsApp from '../components/Whatsapp';
 import SEO from '../components/SEO';
+import './AboutPage.css';
 
 const AboutPage = () => {
   const statsRef = useRef(null);
@@ -87,7 +87,7 @@ const AboutPage = () => {
         </div>
       </section>
       <div className="container main-content">
-        <section className="intro-section">
+        <section className="intro-section"> 
           <p className="intro-text">
             Started in 1972 by Mr. B.N. Bheema Reddy, Reddiar Tools Pvt Ltd as grown from Reddiar Tools Centre as one of the leading suppliers of engineering cutting tools in India. Over the years we have served thousands of customers ranging from small workshops to large manufacturing companies across the nation and other countries. Our customers are our priority, and we're committed to solve their tooling needs. We majorly deal in a wide range of engineering tools for CNC machines & conventional lathe machines, such as toolings, high speed (HSS) and carbide cutting tools, precision measuring instruments, power tools, hand tools, vices, chucks and other related products.
           </p>
@@ -310,9 +310,6 @@ const AboutPage = () => {
             <h3>Our Global Presence</h3>
           </div>
           <div className="global-map-wrapper">
-            {/* Overlay to cover Google Maps branding buttons */}
-            {/* <div className="map-overlay-top-right" /> */}
-            {/* <div className="map-overlay-bottom-left" /> */}
             <iframe
               title="Reddiar Tools Global Presence"
               src="https://www.google.com/maps/d/u/3/embed?mid=1Ie7JErUSPqdWbATDkrdkQvWGKAau8EE&ehbc=2E312F"
